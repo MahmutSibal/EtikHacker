@@ -2,9 +2,6 @@ import os
 import time
 import shutil
 import random
-import sys
-import termios
-import tty
 
 # Gerekli paketler ve kurulacak komutlar
 paketler = {
@@ -32,24 +29,6 @@ git_araçlar = {
     "xssstrike": "https://github.com/s0md3v/XSStrike",
     "dirsearch": "https://github.com/maurosoria/dirsearch"
 }
-
-menu_items = [
-    "Nmap (Port Tarama)",
-    "Whois (Domain Bilgisi)",
-    "SQLMap (SQL Injection Testi)",
-    "Hydra (Brute Force)",
-    "Metasploit Framework",
-    "RouterSploit (IoT Exploits)",
-    "SEToolkit (Phishing/Sosyal Müh.)",
-    "ZPhisher (Phishing Araçları)",
-    "Sublist3r (Subdomain Bulma)",
-    "Nikto (Web Zafiyet Tarama)",
-    "XSStrike (XSS Testleri)",
-    "Dirsearch (Dizin & Dosya Bulma)",
-    "Netcat (Port Dinleme/Transfer)",
-    "WhatWeb (Web Teknolojisi Analizi)",
-    "Çıkış"
-]
 
 def react_native_like_banner():
     shapes = [
@@ -120,6 +99,7 @@ def paket_kurulum():
             os.system(paketler[komut])
         else:
             print(f"\033[92m{komut} zaten kurulu.\033[0m")
+    # Git ile klonlanacaklar
     for klasör, repo in git_araçlar.items():
         if not os.path.exists(klasör):
             print(f"\033[93m{klasör} indiriliyor...\033[0m")
@@ -151,41 +131,30 @@ def ascii_banner():
     print("\033[94m# Etik Hacker Terminal Menu\n\033[0m")
     time.sleep(0.2)
 
-def draw_menu(selected_idx):
+def menu():
     print("""
 \033[96m==================================
          Etik Hacker Menü 
-==================================\033[0m""")
-    for idx, item in enumerate(menu_items):
-        if idx == selected_idx:
-            print(f"\033[92m> [{idx+1}] {item}\033[0m")
-        else:
-            print(f"  [{idx+1}] {item}")
-    print("\033[96m==================================\033[0m")
+==================================
+[1] Nmap (Port Tarama)
+[2] Whois (Domain Bilgisi)
+[3] SQLMap (SQL Injection Testi)
+[4] Hydra (Brute Force)
+[5] Metasploit Framework
+[6] RouterSploit (IoT Exploits)
+[7] SEToolkit (Phishing/Sosyal Müh.)
+[8] ZPhisher (Phishing Araçları)
+[9] Sublist3r (Subdomain Bulma)
+[10] Nikto (Web Zafiyet Tarama)
+[11] XSStrike (XSS Testleri)
+[12] Dirsearch (Dizin & Dosya Bulma)
+[13] Netcat (Port Dinleme/Transfer)
+[14] WhatWeb (Web Teknolojisi Analizi)
+[15] Çıkış
+==================================\033[0m
+    """)
 
-def get_key():
-    # Tek karakterli input ve ok tuşu yakalama
-    fd = sys.stdin.fileno()
-    old_settings = termios.tcgetattr(fd)
-    try:
-        tty.setraw(sys.stdin.fileno())
-        ch1 = sys.stdin.read(1)
-        if ch1 == '\x1b':  # arrow keys (escape sequence)
-            ch2 = sys.stdin.read(1)
-            ch3 = sys.stdin.read(1)
-            if ch2 == '[':
-                if ch3 == 'A':
-                    return 'UP'
-                elif ch3 == 'B':
-                    return 'DOWN'
-            return None
-        elif ch1 == '\n':
-            return 'ENTER'
-        else:
-            return ch1
-    finally:
-        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
-
+# Fonksiyonlar
 def run_nmap():
     hedef = input("\033[93mHedef IP/Domain: \033[0m")
     os.system(f"nmap -sV {hedef}")
@@ -267,42 +236,33 @@ def closing_banner():
     time.sleep(1)
 
 # =======================
-# Ana Program (Yön tuşu ile)
+# Ana Program
 # =======================
 paket_kurulum()
-selected_idx = 0
 
 while True:
     ascii_banner()
-    draw_menu(selected_idx)
-    print("\033[94mYukarı/Aşağı tuşlarıyla seç, ENTER ile çalıştır\033[0m")
-    key = get_key()
-    if key == 'UP':
-        selected_idx = (selected_idx - 1) % len(menu_items)
-    elif key == 'DOWN':
-        selected_idx = (selected_idx + 1) % len(menu_items)
-    elif key == 'ENTER':
-        if selected_idx == 0: run_nmap()
-        elif selected_idx == 1: run_whois()
-        elif selected_idx == 2: run_sqlmap()
-        elif selected_idx == 3: run_hydra()
-        elif selected_idx == 4: run_metasploit()
-        elif selected_idx == 5: run_routersploit()
-        elif selected_idx == 6: run_setoolkit()
-        elif selected_idx == 7: run_zphisher()
-        elif selected_idx == 8: run_sublist3r()
-        elif selected_idx == 9: run_nikto()
-        elif selected_idx == 10: run_xsstrike()
-        elif selected_idx == 11: run_dirsearch()
-        elif selected_idx == 12: run_netcat()
-        elif selected_idx == 13: run_whatweb()
-        elif selected_idx == 14:
-            print("\033[91mGörüşürüz!\033[0m")
-            closing_banner()
-            break
-        else:
-            print("\033[91mGeçersiz seçim!\033[0m")
-            time.sleep(1.2)
+    menu()
+    secim = input("\033[92mSeçim → \033[0m")
+
+    if secim == "1": run_nmap()
+    elif secim == "2": run_whois()
+    elif secim == "3": run_sqlmap()
+    elif secim == "4": run_hydra()
+    elif secim == "5": run_metasploit()
+    elif secim == "6": run_routersploit()
+    elif secim == "7": run_setoolkit()
+    elif secim == "8": run_zphisher()
+    elif secim == "9": run_sublist3r()
+    elif secim == "10": run_nikto()
+    elif secim == "11": run_xsstrike()
+    elif secim == "12": run_dirsearch()
+    elif secim == "13": run_netcat()
+    elif secim == "14": run_whatweb()
+    elif secim == "15":
+        print("\033[91mGörüşürüz!\033[0m")
+        closing_banner()
+        break
     else:
-        pass  # Diğer tuşları yok say
-    time.sleep(0.05)
+        print("\033[91mGeçersiz seçim!\033[0m")
+        time.sleep(1.2)
